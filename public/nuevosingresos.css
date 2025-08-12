@@ -1,0 +1,86 @@
+.nuevos-container h1 {
+  text-align: center; /*para centrar el texto*/
+  font-size: 3rem;
+  color: #f7f4f2fa;
+  margin-bottom: 10px;
+  text-shadow: 0 0 5px #f07021, 0 0 10px #f07021, 0 0 20px #e0dede, 0 0 40px #fdfbfa;/*para darle efecto de prender apagar*/
+  animation: parpadeo 1.5s infinite alternate;
+}
+
+@keyframes parpadeo {
+  0% {
+    text-shadow: 0 0 5px #f07021, 0 0 10px #f07021;
+  }
+  100% {
+    text-shadow: 0 0 20px #f07021, 0 0 40px #ff6600;
+  }
+
+}
+.nuevos-container h2{
+  text-align: center;
+}
+.nuevos-container p {
+  color: rgb(14, 13, 13);
+  font-size: 20px;
+}
+
+.nuevos-container div {
+  color: white;
+
+}
+.nuevos-container ul{
+  color: rgb(13, 13, 12);
+   list-style: none !important;
+  margin: 0;
+  padding: 0;
+  font-size: 20px;
+}
+
+.mensaje-aparece p,
+.mensaje-aparece li {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.6s ease forwards;
+}
+.nuevos-container {
+  text-align: center;
+}
+
+
+/* Retardo incremental para aparición escalonada */
+.mensaje-aparece p:nth-child(1)  { animation-delay: 0.2s; }
+.mensaje-aparece p:nth-child(2)  { animation-delay: 0.4s; }
+.mensaje-aparece p:nth-child(3)  { animation-delay: 0.6s; }
+.mensaje-aparece p:nth-child(4)  { animation-delay: 0.8s; }
+.mensaje-aparece p:nth-child(5)  { animation-delay: 1s; }
+.mensaje-aparece p:nth-child(6)  { animation-delay: 1.2s; }
+
+/* Para los li dentro del ul (séptimo hijo es el ul) */
+.mensaje-aparece ul li:nth-child(1) { animation-delay: 1.4s; }
+.mensaje-aparece ul li:nth-child(2) { animation-delay: 1.6s; }
+.mensaje-aparece ul li:nth-child(3) { animation-delay: 1.8s; }
+.mensaje-aparece ul li:nth-child(4) { animation-delay: 2s; }
+.mensaje-aparece ul li:nth-child(5) { animation-delay: 2.2s; }
+.mensaje-aparece ul li:nth-child(6) { animation-delay: 2.4s; }
+
+/* Últimos párrafos después de la lista */
+.mensaje-aparece p:nth-child(8) { animation-delay: 2.6s; }
+.mensaje-aparece p:nth-child(9) { animation-delay: 2.8s; }
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.nuevos-container .mensaje-aparece {
+  background-color: rgba(255, 255, 255, 0.8); /* fondo blanco translúcido */
+  color: #222; /* texto oscuro para contraste */
+  padding: 2rem;
+  border-radius: 1rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: left;
+}

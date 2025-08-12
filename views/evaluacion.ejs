@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Evaluación</title>
+  <link rel="stylesheet" href="/evaluacion.css" />
+</head>
+<body>
+  <h1>Evaluación de <%= tema %></h1>
+
+  <% if (typeof puntaje !== 'undefined') { %>
+  <div class="resultado-evaluacion">
+    <h2>Tu nota es: <%= puntaje %>/10</h2>
+    <p><%= mensajeRetroalimentacion %></p>
+<a href="/usuario#instructivos" class="boton-menu" onclick="localStorage.setItem('irAInstructivos', '1')">Volver a los instructivos</a>
+  </div>
+  <% } %>
+
+  <% if (typeof puntaje === 'undefined') { %>
+    <form action="/evaluacion/<%= tema %>/enviar" method="POST">
+      <p>Lea con atención cada pregunta y seleccione la opción que considere correcta.</p>
+      <% preguntas.forEach((p, index) => { %>
+        <div>
+          <h4><%= index + 1 %>. <%= p.pregunta %></h4>
+
+          <label><input type="radio" name="respuesta_<%= p.id %>" value="A" required> A) <%= p.opcion1 %></label><br />
+          <label><input type="radio" name="respuesta_<%= p.id %>" value="B"> B) <%= p.opcion2 %></label><br />
+          <label><input type="radio" name="respuesta_<%= p.id %>" value="C"> C) <%= p.opcion3 %></label><br />
+          <label><input type="radio" name="respuesta_<%= p.id %>" value="D"> D) <%= p.opcion4 %></label>
+        </div>
+        <hr />
+      <% }); %>
+
+      <button type="submit">Enviar respuestas</button>
+    </form>
+  <% } %>
+
+  <<script>
+  // Evita que el navegador muestre página en cache al presionar atrás
+  window.history.pushState(null, null, window.location.href);
+  window.onpopstate = function () {
+    // Si el usuario presiona "atrás", lo enviamos al menú principal
+    window.location.href = "/usuario";
+  };
+
+  // Detectar si la evaluación ya fue terminada (por ejemplo, que exista variable puntaje en plantilla)
+  <% if (typeof puntaje !== 'undefined') { %>
+    // Si recarga la página cuando la evaluación terminó, redirige automáticamente al menú principal
+    window.onload = function() {
+     
+    };
+  <% } %>
+
+
+  
+</script>
+
+
+
+
+</body>
+</html>

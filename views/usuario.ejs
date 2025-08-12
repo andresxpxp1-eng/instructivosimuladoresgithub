@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Panel Usuario</title>
+  <link rel="stylesheet" href="/usuario.css" />
+  <link rel="stylesheet" href="/equipo.css" />
+  <link rel="stylesheet" href="/nuevosingresos.css" />
+  
+
+</head>
+<body>
+  <header>
+    <h1 class="typing"> <%= usuario %> </h1>
+  </header>
+    <nav>
+        <ul class="menu">
+            <li><a href="#" id="equipo-link">Nuestro Equipo</a></li>
+            <li><a href="#" id="nuevosingresos-link">Nuevos Ingresos</a></li>
+            <li><a href="/instructivos" id="instructivos-link">Instructivos</a></li>
+            <li><a href="#" id="simuladores-link">Simuladores</a></li> <!--aqui conectamos los botones a las pruebas-->
+    </li>
+    <li><a href="/logout">Cerrar sesión</a></li>
+  </ul>
+    </nav>
+    <main>
+      
+      <div class="contenedor" id="bienvenida2">
+      <p> ¡Bienvenid@! a tu área de capacitación.👋</p>
+      <p></p>
+      </div>
+
+
+
+   <main>
+  <!-- Contenido dinámico cargado por JavaScript -->
+   <section id="contenido-dinamico"></section>
+   </main>
+
+
+  <!--donde van las rutas de las pestañas-->
+<script>
+  const equipoLink = document.getElementById('equipo-link');
+  const nuevosLink = document.getElementById('nuevosingresos-link');
+  const contenedor = document.getElementById('contenido-dinamico');
+  const instructivosLink = document.getElementById('instructivos-link');
+
+/*nuestro equipo*/
+  equipoLink.addEventListener('click', async (e) => {
+    e.preventDefault();
+    try {
+      const response = await fetch('/equipo');
+      if (!response.ok) throw new Error('Error al cargar contenido');
+      const html = await response.text();
+      contenedor.innerHTML = html;
+    } catch (err) {
+      contenedor.innerHTML = '<p style="color:red;">❌ No se pudo cargar el contenido.</p>';
+      console.error(err);
+    }
+  });
+
+/*nuevos ingresos*/
+
+  nuevosLink.addEventListener('click', async (e) => {
+  e.preventDefault();
+  try {
+    const response = await fetch('/nuevosingresos');
+    if (!response.ok) throw new Error('Error al cargar Nuevos Ingresos');
+    const html = await response.text();
+    contenedor.innerHTML = html;
+  } catch (err) {
+    contenedor.innerHTML = '<p style="color:red;">❌ No se pudo cargar Nuevos Ingresos.</p>';
+    console.error(err);
+  }
+});
+
+
+/*agregamos la coneccion a los simuladores*/
+const simuladoresLink = document.getElementById('simuladores-link');
+
+simuladoresLink.addEventListener('click', async (e) => {
+  e.preventDefault();
+  try {
+    const response = await fetch('/simuladores');
+    if (!response.ok) throw new Error('Error al cargar Simuladores');
+    const html = await response.text();
+    contenedor.innerHTML = html;
+  } catch (err) {
+    contenedor.innerHTML = '<p style="color:red;">❌ No se pudo cargar Simuladores.</p>';
+    console.error(err);
+  }
+});
+
+
+</script>
+
+<script>
+  // Espera a que el documento cargue y desaparece la bienvenida2
+  document.addEventListener("DOMContentLoaded", function () {
+    // Selecciona todos los enlaces dentro del menú
+    const menuLinks = document.querySelectorAll(".menu a");
+    const bienvenida = document.getElementById("bienvenida2");
+
+    // Añade un evento a cada enlace del menú
+    menuLinks.forEach(link => {
+      link.addEventListener("click", () => {
+        if (bienvenida) {
+          bienvenida.style.display = "none"; // Oculta el mensaje
+        }
+      });
+    });
+  });
+</script>
+
+
+
+</body>
+<script>
+  window.addEventListener('pageshow', function (event) {
+    // Si la página se muestra desde caché, fuerza recarga
+    if (event.persisted) {
+      window.location.href = "/logout";
+    }
+  });
+
+  // Si el usuario viene desde la evaluación y pidió ir a instructivos
+if (localStorage.getItem('irAInstructivos') === '1') {
+  localStorage.removeItem('irAInstructivos');
+  setTimeout(() => {
+    document.getElementById('instructivos-link')?.click();
+  }, 300); // espera unos milisegundos para asegurar que todo cargue
+}
+
+</script>
+</html>
+
+
+
+</html>
+

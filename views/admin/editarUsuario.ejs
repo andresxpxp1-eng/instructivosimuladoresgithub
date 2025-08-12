@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+
+  <title>Editar Usuario</title>
+  <link rel="stylesheet" href="/administracion/editarUsuario.css" />
+</head>
+<body>
+  <h2>Editar Usuario</h2>
+
+  <form action="/admin/editarUsuario/<%= usuario.id %>" method="POST">
+    <label>Nombre:</label>
+    <input type="text" name="nombre" value="<%= usuario.nombre %>" required><br>
+
+    <label>Apellido:</label>
+    <input type="text" name="apellido" value="<%= usuario.apellido %>" required><br>
+
+    <label>Username:</label>
+    <input type="text" name="username" value="<%= usuario.username %>" required><br>
+
+    <label>Correo:</label>
+    <input type="email" name="correo" value="<%= usuario.correo %>" required><br>
+
+    <label>Rol:</label>
+    <select name="rol" required>
+      <option value="usuario" <%= usuario.rol === 'usuario' ? 'selected' : '' %>>Usuario</option>
+      <option value="admin" <%= usuario.rol === 'admin' ? 'selected' : '' %>>Administrador</option>
+    </select><br>
+
+    <button type="submit">💾 Guardar Cambios</button>
+    <a href="/admin">⬅️ Regresar al panel</a>
+  </form>
+
+  <script>
+    // Detecta navegación con flecha atrás y redirige a /admin
+    window.addEventListener('pageshow', function(event) {
+      if (event.persisted || (window.performance && window.performance.navigation.type === 2)) {
+        window.location.href = "/admin";
+      }
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Registro</title>
+    <link rel="stylesheet" href="/registro.css">
+    
+    
+</head>
+<body>
+  <div class="contenedor">
+    <h2>Registro de Usuario</h2>
+
+    <form method="POST" action="/registro" class="formulario-columns">
+
+  <div class="columna">
+    <label for="nombre">Nombre:</label>
+    <input type="text" name="nombre" id="nombre" required>
+
+    <label for="apellido">Apellido:</label>
+    <input type="text" name="apellido" id="apellido" required>
+
+    <label for="username">Nombre de usuario:</label>
+    <input type="text" name="usuario" id="username" required>
+
+    <label for="clave">Contraseña:</label>
+    <input type="password" name="clave" id="clave" required>
+
+     <label for="correo">Correo:</label>
+    <input type="email" name="correo" id="correo" required>
+
+  </div>
+
+  <div class="columna">
+    
+   
+    <label for="cargo">Cargo:</label>
+    <select name="cargo" id="cargo" required>
+        <option value="">-- Selecciona un cargo --</option>
+        <option value="Salonero">Salonero</option>
+        <option value="Motorizado">Motorizado</option>
+        <option value="Despachador">Despachador</option>
+        <option value="Parrillero">Parrillero</option>
+        <option value="Cajero/a">Cajero/a</option>
+        <option value="Administrador">Administrador</option>
+    </select>
+    <label for="pregunta1">Pregunta de seguridad 1:</label>
+    <select name="pregunta1" id="pregunta1" required>
+      <option value="">-- Selecciona una pregunta --</option>
+      <option value="¿Cuál es el nombre de tu madre?">¿Cuál es el nombre de tu madre?</option>
+      <option value="¿En qué ciudad naciste?">¿En qué ciudad naciste?</option>
+      <option value="¿Cuál es el segundo nombre de tu padre?">¿Cuál es el segundo nombre de tu padre?</option>
+    </select>
+
+    <label for="respuesta1">Respuesta 1:</label>
+    <input type="text" name="respuesta1" id="respuesta1" required>
+
+    <label for="pregunta2">Pregunta de seguridad 2:</label>
+    <select name="pregunta2" id="pregunta2" required>
+      <option value="">-- Selecciona una pregunta --</option>
+      <option value="¿Cuál es el nombre de tu mascota?">¿Cuál es el nombre de tu mascota?</option>
+      <option value="¿Cuál es tu comida favorita?">¿Cuál es tu comida favorita?</option>
+      <option value="¿Cuál fue tu primera escuela?">¿Cuál fue tu primera escuela?</option>
+    </select>
+
+    <label for="respuesta2">Respuesta 2:</label>
+    <input type="text" name="respuesta2" id="respuesta2" required>
+  </div>
+
+  <div class="boton-centrado">
+    <button type="submit">Registrar</button>
+  </div>
+</form>
+
+
+
+   <% if (mensaje) { %>
+  <p class="mensaje <%= tipo %>"><%= mensaje %></p>
+
+  <% if (tipo === 'exito') { %>
+    <script>
+      setTimeout(() => {
+        window.location.href = '/';
+      }, 3000); // redirige después de 3 segundos
+    </script>
+  <% } %>
+<% } %>
+
+
+    <a class="volver" href="/"> Volver al login</a>
+
+  </div>
+
+  
+</body>
+</html>

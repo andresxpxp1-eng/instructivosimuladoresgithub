@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Recuperar Contraseña</title>
+  <link rel="stylesheet" href="/recuperar.css" />
+  
+</head>
+<body>
+  <div class="contenedor">
+    <h2>Recuperar contraseña</h2>
+
+    <% if (!etapa || etapa === 1) { %>
+      <!-- Etapa 1: pedir usuario -->
+      <form action="/recuperar" method="POST">
+        <label for="usuario">Nombre de usuario:</label>
+        <input type="text" id="usuario" name="usuario" required />
+        <button type="submit">Recuperar contraseña</button>
+      </form>
+    <% } else if (etapa === 2) { %>
+      <!-- Etapa 2: preguntas de seguridad -->
+      <form action="/recuperar" method="POST">
+        <input type="hidden" name="usuario" value="<%= usuario %>" />
+
+        <% if (preguntas && preguntas.length >= 2) { %>
+          <label><%= preguntas[0].pregunta %></label>
+          <input type="text" name="respuesta1" required />
+
+          <label><%= preguntas[1].pregunta %></label>
+          <input type="text" name="respuesta2" required />
+        <% } else { %>
+          <p>⚠️ No se encontraron preguntas de seguridad para este usuario.</p>
+        <% } %>
+
+        <button type="submit">Validar respuestas</button>
+      </form>
+    <% } else if (etapa === 3) { %>
+      <!-- Etapa 3: mostrar contraseña temporal -->
+      <div style="border: 1px solid #333; padding: 15px; margin-top: 20px; text-align: center;">
+        <p><strong>Contraseña temporal generada:</strong></p>
+        <p style="font-size: 1.5em; user-select: all;"><%= tempPassword %></p>
+        <button onclick="copiarTexto()">Copiar contraseña</button>
+      
+      </div>
+
+      <script>
+  function copiarTexto() {
+    const text = "<%= tempPassword %>";
+    navigator.clipboard.writeText(text).then(() => {
+      // Sin alert, redirige directo al inicio de sesión
+      window.location.href = '/';
+    }).catch(() => {
+      alert('Error al copiar la contraseña.');
+    });
+  }
+</script>
+
+    <% } %>
+
+    <% if (mensaje) { %>
+      <p style="margin-top: 20px; color: rgb(28, 86, 120);"><%= mensaje %></p>
+    <% } %>
+
+       <h4><a class="volver" href="/"> Volver al login</a></h4>
+
+  </div>
+</body>
+</html>

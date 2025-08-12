@@ -1,0 +1,144 @@
+/* Estilos generales */
+body {
+  background-image: url("/img/fondo.webp");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-attachment: fixed;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #f4f4f4;
+}
+
+/* Encabezado */
+header {
+  background: rgba(0, 0, 0, 0.6);
+  padding: 40px 20px 20px;
+  text-align: center;
+  border-bottom: 2px solid #ffffff33;
+  animation: fadeInHeader 1s ease;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.5);
+  position: relative;
+  border-radius: 0 0 20px 20px;
+}
+
+@keyframes fadeInHeader {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+header h1 {
+  margin: 0;
+  font-size: 2.8rem;
+  color: #fff;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.6),
+               0 0 15px rgba(255, 255, 255, 1);
+  animation: slideFadeIn 1.2s ease-in-out;
+  letter-spacing: 1px;
+  font-weight: bold;
+}
+
+@keyframes slideFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-30px) scale(0.95);
+    text-shadow: none;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.6),
+                 0 0 15px rgba(255, 255, 255, 0.4);
+  }
+}
+
+
+/* Botón "Volver al Panel" */
+.volver-panel {
+  margin-top: 15px;
+}
+
+.volver-panel a {
+  display: inline-block;
+  background-color: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  padding: 10px 25px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 4px 8px rgba(255,255,255,0.1);
+}
+
+.volver-panel a:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+  transform: scale(1.05);
+  box-shadow: 0 6px 12px rgba(255,255,255,0.3);
+}
+
+/* Contenedor principal */
+main {
+  padding: 40px 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+/* Tarjetas de instructivos */
+ul {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+  display: contents;
+}
+
+li a {
+  display: block;
+  background-color: rgba(255, 255, 255, 0.95);
+  border-radius: 15px;
+  padding: 25px 20px;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+  text-align: center;
+  text-decoration: none;
+  font-weight: bold;
+  color: #0a4275;
+  transition: all 0.3s ease;
+}
+
+li a:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+  background-color: #f0f8ff;
+}
+/****volver al panel*/
+/* Botón "Volver al Panel" */
+.btn-volver {
+  display: inline-block;
+  margin-top: 15px;
+  background-color: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  padding: 10px 25px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 4px 8px rgba(255,255,255,0.1);
+}
+
+.btn-volver:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+  transform: scale(1.05);
+  box-shadow: 0 6px 12px rgba(255,255,255,0.3);
+}

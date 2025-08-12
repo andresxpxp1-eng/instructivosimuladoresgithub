@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="/administracion/agregarUsuario.css" />
+
+  <title>Agregar Usuario</title>
+</head>
+<body>
+
+  <% if (error) { %>
+    <div id="msg-error" class="error-msg"><%= error %></div>
+  <% } %>
+
+  <% if (success) { %>
+    <div id="msg-success" class="success-msg"><%= success %></div>
+  <% } %>
+
+
+  <form method="post" action="/admin/agregarUsuario">
+    <h2>Agregar Nuevo Usuario</h2>
+  <input type="text" name="nombre" placeholder="Nombre" required><br>
+  <input type="text" name="apellido" placeholder="Apellido" required><br>
+  <input type="text" name="username" placeholder="Usuario" required><br>
+  <input type="email" name="correo" placeholder="Correo" required><br>
+  <input type="password" name="password" placeholder="password" autocomplete="off" required>
+<label for="rol">Rol:</label><br>
+<select name="rol" id="rol" required>
+  <option value="">Seleccione un rol</option>
+  <option value="admin">Administrador</option>
+  <option value="usuario">Usuario</option>
+</select><br>
+  <input type="text" name="cargo" placeholder="Cargo" required><br>
+  <button type="submit">Guardar</button>
+  <a href="/admin/usuarios"><button type="button">Cancelar</button></a>
+</form>
+
+</body>
+</html>

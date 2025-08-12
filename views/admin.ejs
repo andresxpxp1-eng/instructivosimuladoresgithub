@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Panel Administrador</title>
+  <link rel="stylesheet" href="/admin.css" />
+</head>
+<body>
+  <header>
+    <h1>Bienvenido Administrador, <%= usuario %></h1>
+    <p>Este es tu panel de control.</p>
+  </header>
+
+  <nav>
+    <ul class="menu">
+      <li><a href="/admin/usuarios">👥 Gestionar Usuarios</a></li>
+      <li><a href="/admin/gestionarNotas">📝 Gestionar Notas</a></li>
+
+
+    </ul>
+ 
+  </nav>
+
+  <main>
+    <iframe id="contenido-frame" name="contenido-frame" src="" frameborder="0"></iframe>
+  </main>
+
+  <footer>
+    <a href="/logout">🚪 Cerrar sesión</a>
+  </footer>
+
+</body>
+</html>

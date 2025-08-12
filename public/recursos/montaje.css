@@ -1,0 +1,33 @@
+
+    .tarjeta-instructivo {
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      margin: 10px;
+      padding: 10px;
+    }
+    .btn-instructivo {
+      display: block;
+      background-color: #007bff;
+      color: white;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 6px;
+      text-align: left;
+      font-size: 16px;
+      cursor: pointer;
+      width: 100%;
+      user-select: none;
+    }
+    .btn-evaluacion:hover {
+      background-color: #0056b3;
+    }
+    .contenido-info {
+      display: none;
+      padding: 10px 15px;
+      margin-top: 8px;
+      background-color: #f1f1f1;
+      border-radius: 6px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+  

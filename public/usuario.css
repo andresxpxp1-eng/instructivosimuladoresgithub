@@ -1,0 +1,154 @@
+/* Estilos  donde se ve toda la informacion */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  position: relative;
+  z-index: 0;
+  background-image: url('/img/fondo.webp');
+  background-repeat: no-repeat;
+  background-position: center; /* cambia "top" a "center" */
+  background-attachment: fixed;       /* opcional para efecto parallax */
+  background-size: cover;
+  min-height: 100vh;             
+   margin-top: -70px;
+}
+.typing {
+  font-size: 45px; /* Puedes ajustar este valor al tamaño que quieras */
+  margin-top: -3px;
+}
+
+/* Capa oscura semitransparente encima del fondo */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  /* o usa: rgba(0, 0, 0, 0.4) para oscurecer */
+  z-index: -1;
+}
+
+
+/* Encabezado */
+header {
+  background-image: url('/img/llama.gif');
+  background-size:2000px  auto; /* Ajusta el gif al tamaño más pequeño posible sin recortarlo */
+  height: 0px;
+  background-repeat: no-repeat;
+  background-position: center;
+  color: white;
+  padding: 75px 30px; /*  ajustar esto según qué tan grande queda */
+  text-align: center;
+  position: relative;
+}
+
+/* Barra de navegación */
+nav {
+  background-color: #34495e;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.3); /* semitransparente */
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 12px;
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.1);
+}
+
+.menu > li {
+  position: relative;
+  margin: 0 10px;
+}
+
+.menu > li > a {
+  display: block;
+  padding: 14px 26px;
+  color: #00ffff;
+  text-decoration: none;
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 1px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.menu > li > a::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(0,255,255,0.2), rgba(255,255,255,0.05));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: -1;
+}
+
+.menu > li > a:hover::before {
+  opacity: 1;
+}
+
+.menu > li > a:hover {
+  color: #ffffff;
+  background-color: rgba(0, 255, 255, 0.1);
+  box-shadow: 0 0 15px #00ffff, 0 0 25px rgba(0, 255, 255, 0.2);
+  transform: scale(1.05);
+}
+
+
+/*****responsive para pantallas pequeñas, celulares,*****/
+@media screen and (max-width: 768px) {
+  /* Header */
+  header h1 {
+    font-size: 18px;
+    padding: 10px;
+  }
+
+  /* Menú en columnas */
+  .menu {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  
+
+  /* Footer */
+  footer {
+    padding: 20px 10px;
+    font-size: 14px;
+  }
+
+  footer a {
+    display: block;
+    margin-top: 10px;
+  }
+}
+/*presentacion de bienvenida2*/
+#bienvenida2 {
+  font-size: 48px;
+  text-align: center;
+  font-weight: bold;
+
+  background: rgba(255, 255, 255, -0.2);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 70px;
+  color: #f5f1f1;
+  max-width: 400px;
+  margin: 20px auto;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+/****instructivo*/

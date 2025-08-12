@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Gestión de Notas</title>
+  <link rel="stylesheet" href="/administracion/usuarios.css" />
+  
+  <style>
+    /* Modal básico */
+    #modalPreguntas {
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.5);
+    }
+    #modalContenido {
+      background: #fff;
+      padding: 20px;
+      margin: 5% auto;
+      width: 80%;
+      max-width: 800px;
+      border-radius: 10px;
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+    .cerrarModal {
+      float: right;
+      cursor: pointer;
+      font-size: 18px;
+    }
+    .correcta { color: green; font-weight: bold; }
+    .incorrecta { color: red; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h2>Gestión de Notas</h2>
+
+  <form id="form-buscar" method="get" action="/admin/gestionarNotas" style="margin-bottom: 15px;">
+    <input
+      type="text"
+      id="busqueda"
+      name="busqueda"
+      placeholder="Nombre y Apellido"
+      value="<%= typeof busqueda !== 'undefined' ? busqueda : '' %>"
+      autocomplete="off"
+      required
+      style="padding: 5px; width: 300px;"
+    />
+    <button type="submit">🔍 Buscar</button>
+  </form>
+
+  <% if (notas && notas.length > 0) { %>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Apellido</th>
+          <th>Tema</th>
+          <th>Puntaje</th>
+          <th>Fecha</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% notas.forEach(nota => { %>
+          <tr>
+            <td><%= nota.id %></td>
+            <td><%= nota.nombre %></td>
+            <td><%= nota.apellido %></td>
+            <td><%= nota.tema %></td>
+            <td><%= nota.puntaje %></td>
+            <td><%= new Date(nota.fecha).toLocaleDateString() %></td>
+            <td>
+              <button onclick="verPreguntas('<%= nota.id %>')">Ver Preguntas</button>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } else if (typeof busqueda !== 'undefined') { %>
+    <p>No se encontraron notas para "<%= busqueda %>"</p>
+  <% } %>
+
+  <!-- Modal -->
+<div id="modalPreguntas" style="display:none;">
+  <div id="modalContenido">
+    <span class="cerrarModal" onclick="cerrarModal()">✖</span>
+    <h3>Detalle de la evaluación</h3>
+    <div id="contenidoPreguntas"></div>
+  </div>
+</div>
+
+<script>
+  // Mapeo letra -> número para acceso a opciones
+  const mapLetraANumero = { a: '1', b: '2', c: '3', d: '4' };
+
+  async function verPreguntas(idResultado) {
+    try {
+      const response = await fetch(`/admin/preguntasEvaluacion/${idResultado}`);
+      if (!response.ok) throw new Error('Error al obtener preguntas');
+      const preguntas = await response.json();
+
+      let html = '';
+      preguntas.forEach((p, i) => {
+        const letraCorrecta = p.respuesta_correcta ? p.respuesta_correcta.toLowerCase() : null;
+        const correctaTexto = letraCorrecta && mapLetraANumero[letraCorrecta] 
+          ? p[`opcion${mapLetraANumero[letraCorrecta]}`] 
+          : 'N/A';
+
+        const letraUsuario = p.respuesta_usuario ? p.respuesta_usuario.toLowerCase() : null;
+        const usuarioTexto = letraUsuario && mapLetraANumero[letraUsuario] 
+          ? p[`opcion${mapLetraANumero[letraUsuario]}`] 
+          : (p.respuesta_usuario || 'Sin respuesta');
+
+        const clase = p.es_correcta ? 'correcta' : 'incorrecta';
+
+        html += `
+          <div style="margin-bottom: 15px;">
+            <strong>${i + 1}. ${p.pregunta}</strong><br>
+            <ul>
+              <li>A) ${p.opcion1}</li>
+              <li>B) ${p.opcion2}</li>
+              <li>C) ${p.opcion3}</li>
+              <li>D) ${p.opcion4}</li>
+            </ul>
+            <p>Respuesta correcta: <span class="correcta">${letraCorrecta ? letraCorrecta.toUpperCase() + ') ' + correctaTexto : 'N/A'}</span></p>
+            <p>Tu respuesta: <span class="${clase}">${usuarioTexto}</span></p>
+          </div>
+          <hr>
+        `;
+      });
+
+      document.getElementById('contenidoPreguntas').innerHTML = html;
+      document.getElementById('modalPreguntas').style.display = 'block';
+    } catch (error) {
+      alert(error.message);
+    }
+  }
+
+  function cerrarModal() {
+    document.getElementById('modalPreguntas').style.display = 'none';
+  }
+</script>
+
+</body>
+</html>

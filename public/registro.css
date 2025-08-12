@@ -1,0 +1,130 @@
+/* Reset básico */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* Fondo de la página */
+body {
+  background-image: url('/img/tablita.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;  /* centra horizontalmente */
+  align-items: center;      /* centra verticalmente */
+  color: #f0ecec;
+  padding: 20px;
+}
+
+/* Contenedor del formulario */
+.contenedor {
+  background: rgba(250, 246, 246, 0.6);
+  padding: 20px 50px;         /* Reducido de 60px a 30px */
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  width: 100%;
+  max-width: 600px;           /* Reducido de 600px a 400px */
+  text-align: center;
+}
+
+
+/* Título */
+.contenedor h2 {
+  margin-bottom: 20px;
+  color: #096a9a;
+}
+
+/* Etiquetas */
+label {
+  
+  display: block;
+  text-align: left;
+  margin: 1px 0 1px;
+  font-weight: bold;
+}
+
+/* Campos de entrada */
+input[type="text"],
+input[type="password"],
+input[type="email"],
+select {
+  width: 90%;
+  padding: 5px;
+  border-radius: 15px;
+  border: 1px solid #424040;
+  margin-bottom: 15px;
+  outline: none;
+}
+
+/* Contenedor de columnas */
+.formulario-columns {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  text-align: left;
+  color: #02484d;
+}
+
+/* Columnas */
+.columna {
+  flex: 1;
+  min-width: 200px;
+}
+
+/* Botón */
+.boton-centrado {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+button {
+  width: 100%;
+  max-width: 150px;
+  padding: 12px;
+  background-color: #3498db;
+  color: rgb(243, 242, 241);
+  font-weight: bold;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: #1f628f;
+}
+
+/* Enlace volver */
+a.volver {
+  display: block;
+  margin-top: 20px;
+  text-decoration: none;
+  color: #2c3e50;
+  font-weight: bold;
+}
+
+a.volver:hover {
+  text-decoration: underline;
+}
+
+/* Responsive para móviles */
+@media (max-width: 768px) {
+  .formulario-columns {
+    flex-direction: column;
+  }
+
+  .columna {
+    min-width: 100%;
+  }
+
+  .boton-centrado {
+    justify-content: center;
+  }
+}

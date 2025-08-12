@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login</title>
+  <link rel="stylesheet" href="/login.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <div class="contenedor">
+    <!-- COLUMNA IZQUIERDA -->
+    <div class="columna-izquierda">
+      <div class="mensaje-capacitacion">
+        <p>Bienvenidos</p>
+        <p>al Área</p>
+        <p>de</p>
+        <p>Capacitación</p>
+      </div>
+    </div>
+
+    <!-- Columna derecha (login) -->
+    <div class="columna-derecha">
+      <form method="POST" action="/login">
+        <h2>Iniciar Sesión</h2>
+
+        <% if (mensaje) { %>
+          <p class="mensaje exito" id="mensaje-flotante"><%= mensaje %></p>
+          <script>
+            setTimeout(() => {
+              const mensaje = document.getElementById('mensaje-flotante');
+              if (mensaje) {
+                mensaje.style.opacity = '0';
+                mensaje.style.transition = 'opacity 1s ease';
+                setTimeout(() => {
+                  mensaje.style.display = 'none';
+                }, 1000);
+              }
+            }, 4000);
+          </script>
+        <% } %>
+
+        <label>Usuario:</label>
+        <input type="text" name="usuario" required>
+
+        <label>Contraseña:</label>
+        <input type="password" name="clave" required>
+
+        <button type="submit">Ingresar</button>
+
+        <p><a href="/recuperar">¿Olvidaste tu contraseña?</a></p>
+        <p>¿No tienes cuenta? <a href="/registro">Regístrate aquí</a></p>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    window.addEventListener('pageshow', function (event) {
+      if (event.persisted) {
+        window.location.href = "/logout";
+      }
+    });
+  </script>
+</body>
+</html>

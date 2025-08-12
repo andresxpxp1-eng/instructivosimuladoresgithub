@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Gestión de Usuarios</title>
+  <link rel="stylesheet" href="/administracion/usuarios.css" />
+</head>
+<body>
+  <h2>Gestión de Usuarios</h2>
+
+<% if (typeof success !== 'undefined' && success) { %>
+  <div id="msg-success" style="background-color: #d4edda; color: #155724; padding: 10px 15px; border-radius: 6px; margin-bottom: 15px; border: 1px solid #c3e6cb;">
+  <%= success %>
+</div>
+<% } %>
+
+
+  <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 15px;">
+  <form method="get" action="/admin/usuarios" style="display: flex; gap: 10px;">
+    <input type="text" name="buscar" placeholder="Buscar usuario por nombre" value="<%= typeof buscar !== 'undefined' ? buscar : '' %>">
+    <button type="submit">🔍 Buscar Usuario</button>
+  </form>
+
+  <a href="/admin/agregarUsuario">
+    <button type="button">➕ Agregar Usuario</button>
+  </a>
+</div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Apellido</th>
+        <th>Usuario</th>
+        <th>Correo</th>
+        <th>Rol</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody id="tabla-usuarios">
+      <% usuarios.forEach(usuario => { %>
+        <tr>
+          <td><%= usuario.id %></td>
+          <td><%= usuario.nombre %></td>
+          <td><%= usuario.apellido %></td>
+          <td><%= usuario.username %></td>
+          <td><%= usuario.correo %></td>
+          <td><%= usuario.rol %></td>
+          <td>
+            <a href="/admin/editarUsuario/<%= usuario.id %>">✏️ Editar</a>
+            <button onclick="eliminarUsuario('<%= usuario.id %>')">🗑️ Eliminar</button>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+
+  <script>
+    function buscarUsuario() {
+      const texto = document.getElementById('busqueda').value.toLowerCase();
+      const filas = document.querySelectorAll('#tabla-usuarios tr');
+      filas.forEach(fila => {
+        const nombre = fila.cells[1].textContent.toLowerCase();
+        fila.style.display = nombre.includes(texto) ? '' : 'none';
+      });
+    }
+
+    function eliminarUsuario(id) {
+      if (confirm('¿Seguro que deseas eliminar al usuario con ID ' + id + '?')) {
+        fetch(`/admin/eliminarUsuario/${id}`, {
+          method: 'DELETE'
+        })
+        .then(res => {
+          if (res.ok) location.reload();
+          else alert('Error al eliminar el usuario');
+        });
+      }
+    }
+
+    // Detecta navegación con flecha atrás y redirige a /admin
+    window.addEventListener('pageshow', function(event) {
+      if (event.persisted || (window.performance && window.performance.navigation.type === 2)) {
+        window.location.href = "/admin";
+      }
+    });
+  </script>
+
+  <script>
+  // Para que desaparezca el mensaje de éxito después de 3 segundos
+  setTimeout(() => {
+    const successMsg = document.getElementById('msg-success');
+    if (successMsg) {
+      successMsg.style.transition = 'opacity 0.5s ease';
+      successMsg.style.opacity = '0';
+      setTimeout(() => successMsg.remove(), 500); // elimina después de la transición
+
+      // También reemplazamos la URL para evitar que con "atrás" vuelva al form de agregar usuario
+      if (window.history.replaceState) {
+        window.history.replaceState(null, null, '/admin/usuarios');
+      }
+    }
+  }, 3000);
+</script>
+
+</body>
+</html>

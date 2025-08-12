@@ -1,0 +1,97 @@
+/* Reset básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* Fondo y centrado */
+body {
+  background-image: url('/img/recuperacion.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;  /* centra horizontalmente */
+  align-items: center;      /* centra verticalmente */
+  color: #f0ecec;
+  padding: 20px;
+}
+
+/* Contenedor del formulario */
+.contenedor {
+  background: rgba(255, 255, 255, 0.2); /* Fondo blanco con 80% de opacidad */
+  padding: 30px 40px;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+  
+}
+
+/* Títulos */
+h2 {
+  margin-bottom: 20px;
+  color: #ced2d7;
+}
+
+/* Campos y botones */
+label {
+  display: block;
+  text-align: left;
+  margin-bottom: 7px;
+  font-weight: bold;
+  color: #efe7e7;
+}
+
+input[type="text"] {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  outline: none;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  background-color: #3498db;
+  color: white;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: #2980b9;
+}
+
+/* Contraseña generada */
+.contenedor p {
+  color: #0f0f0f;
+}
+
+/* Media query para hacerlo responsivo */
+@media (max-width: 480px) {
+  .contenedor {
+    padding: 20px;
+    max-width: 90%;
+  }
+
+  h2 {
+    font-size: 20px;
+  }
+
+  input[type="text"],
+  button {
+    font-size: 14px;
+    padding: 10px;
+  }
+}
+
